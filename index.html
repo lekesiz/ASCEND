@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Şatranc-ı Urefâ — Ariflerin Satrancı</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Noto+Naskh+Arabic:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Başlangıç Ekranı -->
+    <div id="start-screen" class="screen active">
+        <div class="ornament-border">
+            <div class="start-content">
+                <div class="title-ottoman">شطرنج عرفا</div>
+                <h1 class="title-main">Şatranc-ı Urefâ</h1>
+                <p class="title-sub">Ariflerin Satrancı</p>
+                <p class="title-desc">
+                    Muhyiddin İbnü'l-Arabî'ye atfedilen bu kadim tasavvuf oyununda
+                    manevi yolculuğunuza başlayın. Nefis terbiyesinden ilahi vuslata
+                    uzanan yolda erdemler sizi yükseltecek, günahlar ise geriletecektir.
+                </p>
+
+                <div class="player-setup">
+                    <h3>Oyuncu Sayısı</h3>
+                    <div class="player-count-selector">
+                        <button class="count-btn active" data-count="2">2</button>
+                        <button class="count-btn" data-count="3">3</button>
+                        <button class="count-btn" data-count="4">4</button>
+                    </div>
+
+                    <div class="player-names" id="player-names">
+                        <div class="player-name-input" data-player="0">
+                            <span class="player-dot" style="background:#2E7D32"></span>
+                            <input type="text" placeholder="1. Oyuncu" maxlength="15">
+                        </div>
+                        <div class="player-name-input" data-player="1">
+                            <span class="player-dot" style="background:#1565C0"></span>
+                            <input type="text" placeholder="2. Oyuncu" maxlength="15">
+                        </div>
+                        <div class="player-name-input" data-player="2" style="display:none">
+                            <span class="player-dot" style="background:#C62828"></span>
+                            <input type="text" placeholder="3. Oyuncu" maxlength="15">
+                        </div>
+                        <div class="player-name-input" data-player="3" style="display:none">
+                            <span class="player-dot" style="background:#6A1B9A"></span>
+                            <input type="text" placeholder="4. Oyuncu" maxlength="15">
+                        </div>
+                    </div>
+                </div>
+
+                <button class="btn-start" id="btn-start">Yolculuğa Başla</button>
+
+                <div class="start-footer">
+                    <p>❝ Gurura kapılan en başa döner ❞</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Oyun Ekranı -->
+    <div id="game-screen" class="screen">
+        <header class="game-header">
+            <div class="header-left">
+                <span class="header-ottoman">شطرنج عرفا</span>
+                <span class="header-title">Şatranc-ı Urefâ</span>
+            </div>
+            <div class="header-right">
+                <button class="btn-icon" id="btn-rules" title="Kurallar">📜</button>
+                <button class="btn-icon" id="btn-sound" title="Ses">🔊</button>
+                <button class="btn-icon" id="btn-restart" title="Yeniden Başla">↺</button>
+            </div>
+        </header>
+
+        <main class="game-main">
+            <!-- Sol Panel: Oyuncu Bilgileri -->
+            <aside class="side-panel panel-left">
+                <div class="players-panel" id="players-panel">
+                    <!-- Dinamik olarak doldurulacak -->
+                </div>
+
+                <div class="dice-panel">
+                    <div class="dice-display" id="dice-display">
+                        <div class="dice" id="dice">⚀</div>
+                    </div>
+                    <button class="btn-dice" id="btn-dice">Zar At</button>
+                    <div class="turn-info" id="turn-info"></div>
+                </div>
+            </aside>
+
+            <!-- Merkez: Oyun Tahtası -->
+            <div class="board-container">
+                <div class="visal-banner">
+                    <span class="visal-ottoman">وصال</span>
+                    <span class="visal-text">VİSÂL — İlahi Vuslat</span>
+                </div>
+                <div class="board-wrapper">
+                    <canvas id="connections-canvas"></canvas>
+                    <div class="board" id="game-board">
+                        <!-- Dinamik olarak 100 kare oluşturulacak -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sağ Panel: Olay Günlüğü -->
+            <aside class="side-panel panel-right">
+                <div class="log-panel">
+                    <h3 class="log-title">Seyr ü Sülûk Günlüğü</h3>
+                    <div class="log-entries" id="log-entries">
+                        <!-- Oyun olayları burada listelenecek -->
+                    </div>
+                </div>
+                <div class="cell-info-panel" id="cell-info-panel">
+                    <h3 class="info-title">Makam Bilgisi</h3>
+                    <div class="info-content" id="cell-info-content">
+                        Bir kareye tıklayarak bilgi alabilirsiniz.
+                    </div>
+                </div>
+            </aside>
+        </main>
+    </div>
+
+    <!-- Kazanma Ekranı -->
+    <div id="win-screen" class="screen">
+        <div class="ornament-border">
+            <div class="win-content">
+                <div class="win-ottoman">وصال</div>
+                <h1 class="win-title">VİSÂL</h1>
+                <p class="win-subtitle" id="win-subtitle"></p>
+                <p class="win-desc">
+                    Manevi yolculuk tamamlandı. Nefsini terbiye eden,
+                    erdemleri rehber edinen yolcu ilahi vuslata erişti.
+                </p>
+                <div class="win-stats" id="win-stats"></div>
+                <button class="btn-start" id="btn-play-again">Tekrar Oyna</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Kurallar Modal -->
+    <div class="modal-overlay" id="rules-modal">
+        <div class="modal-content ornament-border">
+            <button class="modal-close" id="modal-close">✕</button>
+            <h2>Oyun Kuralları</h2>
+            <div class="rules-body">
+                <h3>Tarihçe</h3>
+                <p>Şatranc-ı Urefâ (Ariflerin Satrancı), dünya çapında bilinen "Yılanlar ve Merdivenler"
+                oyununun atası kabul edilen, tasavvuf kültüründe önemli bir yere sahip tarihi oyundur.
+                Bu versiyon Muhyiddin İbnü'l-Arabî'ye atfedilmektedir.</p>
+
+                <h3>Nasıl Oynanır?</h3>
+                <ul>
+                    <li>Oyuncular sırayla zar atar ve attıkları sayı kadar ilerler.</li>
+                    <li>Tahta 10×10 (100 kare) boyutundadır. Sağ alttan başlayıp yılan kavi ilerler.</li>
+                    <li>Her kare bir tasavvufi kavramı temsil eder.</li>
+                </ul>
+
+                <h3>Merdivenler (Yeşil Oklar) ↑</h3>
+                <p>Erdemler ve güzel ahlakı temsil eder. Merdiven bulunan bir kareye geldiğinizde
+                otomatik olarak yukarıdaki kareye yükselirsiniz.</p>
+
+                <h3>Yılanlar (Kırmızı Çizgiler) ↓</h3>
+                <p>Günahları ve kötü huyları temsil eder. Yılan bulunan bir kareye geldiğinizde
+                otomatik olarak aşağıdaki kareye düşersiniz.</p>
+
+                <h3>Oyunun En Büyük Dersi</h3>
+                <p><strong>100. Kare — Gurûr (Kibir):</strong> Hedefe çok yaklaşmışken gurura kapılan oyuncu,
+                tahtadaki en uzun yılanla 1. kareye (Zillet) düşer. Ne kadar ilerlerseniz ilerleyin,
+                kibre kapıldığınız an her şeyi kaybedersiniz.</p>
+
+                <h3>Kazanma</h3>
+                <p>Tam olarak "Visâl" (101) makamına ulaşan oyuncu kazanır. Fazla zar atarsanız,
+                fazla kadar geri dönersiniz.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bildirim -->
+    <div class="notification" id="notification">
+        <div class="notification-content" id="notification-content"></div>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/game.js"></script>
+</body>
+</html>
